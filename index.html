@@ -1,0 +1,1541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4f8">
+<title>A Little Universe for My Bestie ✨</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600&display=swap');
+
+:root {
+  --ink:#51465e;
+  --muted:#887b91;
+  --pink:#f6cddd;
+  --lav:#ded6fa;
+  --card:rgba(255,255,255,.78);
+  --shadow:0 18px 55px rgba(112,86,133,.12);
+}
+
+* { box-sizing:border-box; }
+
+html {
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  scroll-padding-top:76px;
+}
+
+body {
+  margin:0;
+  min-width:320px;
+  min-height:100vh;
+  min-height:100dvh;
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%,#fff 0,transparent 30%),
+    linear-gradient(135deg,#fff5f8 0%,#f4f0ff 48%,#f7fbff 100%);
+  overflow-x:hidden;
+}
+
+button {
+  font:inherit;
+  cursor:pointer;
+  border:0;
+  touch-action:manipulation;
+}
+
+a { color:inherit; }
+
+.btn {
+  padding:14px 22px;
+  min-height:44px;
+  border-radius:999px;
+  background:linear-gradient(120deg,#eebed4,#d6cafa);
+  color:#55465f;
+  font-weight:700;
+  box-shadow:0 9px 24px #c6a9d54a;
+  transition:transform .25s,box-shadow .25s;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 13px 28px #c6a9d566;
+}
+
+.glass {
+  background:var(--card);
+  border:1px solid #fff9;
+  border-radius:26px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(12px);
+}
+
+.wrap {
+  width:min(1080px,92%);
+  margin:auto;
+}
+
+.section {
+  padding:92px 0;
+  position:relative;
+}
+
+.eyebrow {
+  text-transform:uppercase;
+  letter-spacing:.19em;
+  font-size:.72rem;
+  color:#a58ab4;
+  font-weight:700;
+}
+
+.heading {
+  font:600 clamp(2rem,5vw,3.4rem)/1.12 'Playfair Display',serif;
+  margin:12px 0 14px;
+}
+
+.sub {
+  color:var(--muted);
+  line-height:1.8;
+  max-width:650px;
+}
+
+.center { text-align:center; }
+.center .sub { margin:0 auto; }
+
+.entry {
+  min-height:100vh;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:
+    max(28px,env(safe-area-inset-top))
+    max(18px,env(safe-area-inset-right))
+    max(28px,env(safe-area-inset-bottom))
+    max(18px,env(safe-area-inset-left));
+  position:relative;
+  overflow:hidden;
+}
+
+.entry-inner {
+  max-width:700px;
+  z-index:1;
+}
+
+.entry h1 {
+  font:600 clamp(3rem,9vw,6.6rem)/.98 'Playfair Display',serif;
+  margin:20px 0;
+  color:#6d5b7c;
+}
+
+.entry p {
+  font-size:1.06rem;
+  color:#897b91;
+  line-height:1.8;
+}
+
+.entry .small {
+  font-size:.83rem;
+  margin-top:22px;
+}
+
+.orb {
+  position:absolute;
+  border-radius:50%;
+  filter:blur(1px);
+  opacity:.55;
+  animation:float 8s ease-in-out infinite;
+}
+
+.orb.one {
+  width:190px;
+  height:190px;
+  background:#f7d9e6;
+  left:5%;
+  top:12%;
+}
+
+.orb.two {
+  width:250px;
+  height:250px;
+  background:#ded8fb;
+  right:4%;
+  bottom:8%;
+  animation-delay:-3s;
+}
+
+.orb.three {
+  width:90px;
+  height:90px;
+  background:#fff0c9;
+  right:18%;
+  top:16%;
+  animation-delay:-5s;
+}
+
+@keyframes float {
+  50% { transform:translate(15px,-22px); }
+}
+
+.spark {
+  position:fixed;
+  pointer-events:none;
+  z-index:8;
+  animation:rise 1.5s ease-out forwards;
+}
+
+@keyframes rise {
+  to {
+    transform:translateY(-80px) scale(.2);
+    opacity:0;
+  }
+}
+
+.topbar {
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#fff9;
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid #fff;
+  padding-top:env(safe-area-inset-top);
+}
+
+.nav {
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.brand {
+  font:600 1.2rem 'Playfair Display',serif;
+}
+
+.navlinks {
+  display:flex;
+  gap:18px;
+  font-size:.82rem;
+  color:#82758b;
+}
+
+.navlinks a { text-decoration:none; }
+
+.music {
+  background:#fff;
+  border:1px solid #eee3f2;
+  border-radius:99px;
+  padding:9px 13px;
+  min-height:44px;
+  color:#6f5b7c;
+  font-weight:600;
+}
+
+.hero {
+  padding:95px 0 70px;
+  text-align:center;
+}
+
+.hero h2 {
+  font:600 clamp(2.8rem,7vw,5.5rem)/1.05 'Playfair Display',serif;
+  margin:18px auto;
+  max-width:850px;
+}
+
+.hero h2 span { color:#c58da9; }
+
+.hero p {
+  max-width:650px;
+  margin:0 auto 28px;
+  line-height:1.8;
+  color:var(--muted);
+}
+
+.hero-deco {
+  font-size:2rem;
+  letter-spacing:12px;
+  animation:float 6s ease-in-out infinite;
+}
+
+.timeline {
+  max-width:760px;
+  margin:40px auto 0;
+  position:relative;
+}
+
+.timeline:before {
+  content:"";
+  position:absolute;
+  left:23px;
+  top:5px;
+  bottom:10px;
+  width:2px;
+  background:linear-gradient(#e7bad0,#cfc4f2);
+}
+
+.memory {
+  position:relative;
+  margin:0 0 18px 55px;
+  padding:22px 24px;
+}
+
+.memory:before {
+  content:"";
+  position:absolute;
+  width:13px;
+  height:13px;
+  border:4px solid #fff;
+  background:#d7b2d1;
+  border-radius:50%;
+  left:-39px;
+  top:26px;
+  box-shadow:0 0 0 2px #e6cce0;
+}
+
+.memory strong {
+  font:600 1.15rem 'Playfair Display',serif;
+}
+
+.memory p {
+  color:var(--muted);
+  line-height:1.7;
+  margin:8px 0 0;
+}
+
+.cards2 {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+  margin-top:35px;
+}
+
+.interactive { padding:27px; }
+
+.interactive h3 {
+  font:600 1.45rem 'Playfair Display',serif;
+  margin:8px 0;
+}
+
+.interactive p {
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.envelope-list {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:18px;
+}
+
+.envelope {
+  background:#fff8fc;
+  border:1px solid #f1dce8;
+  border-radius:18px;
+  padding:17px 10px;
+  min-height:44px;
+  color:#80647e;
+  transition:.2s;
+}
+
+.envelope:hover {
+  transform:translateY(-3px);
+  background:#fff;
+}
+
+.envelope span {
+  display:block;
+  font-size:1.6rem;
+  margin-bottom:6px;
+}
+
+.result {
+  margin-top:16px;
+  padding:17px;
+  border-radius:17px;
+  background:#fff7fb;
+  color:#725d79;
+  line-height:1.7;
+  min-height:54px;
+}
+
+.quizq {
+  font-weight:600;
+  margin:15px 0;
+}
+
+.answers {
+  display:grid;
+  gap:9px;
+}
+
+.answers button {
+  padding:12px 14px;
+  min-height:44px;
+  text-align:left;
+  border-radius:13px;
+  background:#fff;
+  border:1px solid #eee5f0;
+  color:#65566d;
+}
+
+.answers button:hover { border-color:#d8b7d0; }
+
+.jar {
+  width:145px;
+  height:170px;
+  margin:20px auto 10px;
+  border:4px solid #d8c4e5;
+  border-top:0;
+  border-radius:18px 18px 35px 35px;
+  background:linear-gradient(120deg,#fff9,#e9defa88);
+  display:grid;
+  place-items:center;
+  font-size:3.4rem;
+  position:relative;
+  cursor:pointer;
+  box-shadow:inset 0 0 20px #fff;
+}
+
+.jar:before {
+  content:"";
+  position:absolute;
+  top:-10px;
+  left:-8px;
+  right:-8px;
+  height:17px;
+  border-radius:10px;
+  background:#cdb9dc;
+}
+
+.wheel-wrap {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+.wheel {
+  width:210px;
+  height:210px;
+  border-radius:50%;
+  border:8px solid #fff;
+  box-shadow:var(--shadow);
+  background:conic-gradient(
+    #f5d5e4 0 45deg,
+    #e4dcfa 45deg 90deg,
+    #fff0ca 90deg 135deg,
+    #d9edf4 135deg 180deg,
+    #f5d5e4 180deg 225deg,
+    #e4dcfa 225deg 270deg,
+    #fff0ca 270deg 315deg,
+    #d9edf4 315deg
+  );
+  display:grid;
+  place-items:center;
+  font-size:2.6rem;
+  transition:transform 2.4s cubic-bezier(.12,.7,.15,1);
+}
+
+.gift {
+  font-size:4rem;
+  display:inline-block;
+  animation:bob 2s infinite;
+}
+
+@keyframes bob {
+  50% { transform:translateY(-8px) rotate(3deg); }
+}
+
+.letter {
+  padding:28px;
+  max-width:760px;
+  margin:35px auto 0;
+  line-height:1.95;
+  color:#75677d;
+}
+
+.letter p { margin:0 0 14px; }
+
+.footer {
+  text-align:center;
+  padding:50px 20px 70px;
+  color:#98899d;
+}
+
+.script {
+  font-family:'Caveat',cursive;
+}
+
+.footer .script {
+  font-size:2rem;
+  color:#b17f9d;
+}
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:#40344d88;
+  display:none;
+  place-items:center;
+  padding:20px;
+  z-index:20;
+}
+
+.modal.show { display:grid; }
+
+.modalbox {
+  width:min(520px,100%);
+  padding:30px;
+  text-align:center;
+  position:relative;
+}
+
+.modalbox h3 {
+  font:600 1.8rem 'Playfair Display',serif;
+}
+
+.close {
+  position:absolute;
+  right:15px;
+  top:12px;
+  background:#f8eff6;
+  border-radius:50%;
+  width:34px;
+  height:44px;
+  color:#705d78;
+}
+
+.hidden { display:none!important; }
+
+.reveal {
+  animation:reveal .8s both;
+}
+
+@keyframes reveal {
+  from { opacity:0;transform:translateY(18px); }
+  to { opacity:1;transform:none; }
+}
+
+.fade-section {
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .9s,transform .9s;
+}
+
+.fade-section.visible {
+  opacity:1;
+  transform:none;
+}
+
+.note {
+  font-size:.78rem;
+  color:#9b8ca2;
+  line-height:1.6;
+}
+
+.editable {
+  outline:1px dashed #d7bfd5;
+  outline-offset:5px;
+  border-radius:4px;
+}
+
+.count {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:28px 0;
+}
+
+.timebox {
+  min-width:82px;
+  padding:17px 12px;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:var(--shadow);
+}
+
+.timebox b {
+  display:block;
+  font:600 1.8rem 'Playfair Display',serif;
+}
+
+.timebox span {
+  font-size:.7rem;
+  color:#998ba1;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+}
+
+/* Responsive design */
+
+@media(max-width:760px) {
+  .navlinks { display:none; }
+  .section { padding:70px 0; }
+  .cards2 { grid-template-columns:1fr; }
+  .envelope-list { grid-template-columns:1fr 1fr; }
+  .hero { padding:75px 0 55px; }
+  .memory { margin-left:45px; }
+  .timeline:before { left:18px; }
+  .memory:before { left:-34px; }
+}
+
+@media(max-width:600px) {
+  .wrap { width:min(100% - 32px,540px); }
+  .nav { height:58px; }
+  .brand { font-size:1.05rem; }
+  .music { padding:9px 12px;font-size:.8rem; }
+  .hero { padding-top:62px; }
+  .hero h2 { font-size:clamp(2.45rem,12vw,4rem); }
+  .hero p,.sub { font-size:.94rem; }
+  .section { padding:62px 0; }
+  .cards2 { grid-template-columns:1fr; }
+  .envelope-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .envelope { padding:14px 8px;font-size:.82rem; }
+  .letter { padding:21px;font-size:.94rem; }
+  .timeline:before { left:13px; }
+  .memory { margin-left:37px;padding:19px; }
+  .memory:before { left:-31px; }
+  .wheel { width:170px;height:170px; }
+  .count { gap:8px; }
+  .timebox { min-width:64px;padding:13px 8px; }
+}
+
+@media(max-width:430px) {
+  .entry h1 { font-size:3.5rem; }
+  .interactive { padding:21px; }
+  .timebox { min-width:68px; }
+  .timebox b { font-size:1.5rem; }
+}
+
+@media(max-width:360px) {
+  .wrap { width:calc(100% - 24px); }
+  .entry h1 { font-size:3rem; }
+  .envelope-list { gap:8px; }
+  .timebox { min-width:58px; }
+  .timebox b { font-size:1.3rem; }
+}
+
+@media(orientation:landscape) and (max-height:520px) {
+  .entry { min-height:520px; }
+  .entry-inner { padding:22px 0; }
+  .entry h1 { font-size:3.4rem;margin:12px 0; }
+  .entry .hero-deco { font-size:1.3rem; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME SCREEN -->
+
+<section class="entry" id="entry">
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+
+  <div class="entry-inner">
+    <div class="eyebrow">a tiny surprise, made with lots of love</div>
+    <div class="hero-deco">✦ ♡ ✧</div>
+
+    <h1>Heyyy, Bestie!</h1>
+
+    <p>
+      Someone made a little universe just for you.<br>
+      It's filled with memories, tiny surprises and a whole lot of appreciation.
+    </p>
+
+    <button class="btn" id="enterBtn">
+      Enter your little world ✨
+    </button>
+
+    <p class="small">Best experienced slowly, with a little music.</p>
+  </div>
+</section>
+
+<!-- MAIN WEBSITE -->
+
+<div id="site" class="hidden">
+
+<header class="topbar">
+  <div class="wrap nav">
+    <div class="brand">✦ our little universe</div>
+
+    <nav class="navlinks">
+      <a href="#memories">Memories</a>
+      <a href="#fun">Fun stuff</a>
+      <a href="#letter">A note</a>
+    </nav>
+
+    <button class="music" id="musicBtn">♫ Music: on</button>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero wrap">
+  <div class="eyebrow">a new year • a friendship worth celebrating</div>
+
+  <div class="hero-deco">☁️ ✨ 🌷 ✨ ☁️</div>
+
+  <h2>Another year of <span>being us.</span></h2>
+
+  <p>
+    To the laughs, the chaos, the random conversations,
+    the unforgettable moments and all the memories still
+    waiting for us. Here's a little celebration of our favourite duo.
+  </p>
+
+  <a class="btn" href="#memories" style="text-decoration:none">
+    Let's take a little trip ♡
+  </a>
+</section>
+
+<!-- CHAPTER ONE -->
+
+<section class="section fade-section" id="memories">
+<div class="wrap">
+
+  <div class="center">
+    <div class="eyebrow">chapter one</div>
+
+    <h2 class="heading">Our story, one memory at a time</h2>
+
+    <p class="sub">
+      Years pass, moments become memories, and somehow
+      the best stories are still the ones we make together.
+      Add your real milestones below.
+    </p>
+  </div>
+
+  <div class="timeline">
+
+    <article class="memory glass">
+      <strong>🌱 The beginning</strong>
+      <p contenteditable="true" class="editable">
+        The year our duo began. Add how it all started,
+        your first conversation or the moment you became close.
+      </p>
+    </article>
+
+    <article class="memory glass">
+      <strong>😂 The laugh-until-we-can't-breathe era</strong>
+      <p contenteditable="true" class="editable">
+        Add your funniest inside joke, most ridiculous moment
+        or that one story you never get tired of telling.
+      </p>
+    </article>
+
+    <article class="memory glass">
+      <strong>🌟 The memories that stayed</strong>
+      <p contenteditable="true" class="editable">
+        Write about a day, adventure or small moment
+        that means a lot to both of you.
+      </p>
+    </article>
+
+    <article class="memory glass">
+      <strong>🚀 And the story continues...</strong>
+      <p contenteditable="true" class="editable">
+        Here's to more spontaneous plans, more laughter
+        and many more years of this iconic duo.
+      </p>
+    </article>
+
+  </div>
+
+  <p class="note center">
+    Tip: tap any timeline description to edit it before sharing your website.
+  </p>
+
+</div>
+</section>
+
+<!-- CHAPTER TWO -->
+
+<section class="section fade-section" id="fun" style="background:#ffffff55">
+<div class="wrap">
+
+  <div class="center">
+    <div class="eyebrow">chapter two</div>
+    <h2 class="heading">A little fun corner</h2>
+    <p class="sub">
+      A few tiny activities, just because scrolling should come with surprises.
+    </p>
+  </div>
+
+  <div class="cards2">
+
+    <!-- OPEN WHEN LETTERS -->
+
+    <div class="interactive glass">
+      <div class="emoji">💌</div>
+      <h3>Open when...</h3>
+      <p>Pick an envelope. A little message is waiting inside.</p>
+
+      <div class="envelope-list">
+
+        <button class="envelope" data-letter="smile">
+          <span>💗</span>Need a smile
+        </button>
+
+        <button class="envelope" data-letter="bored">
+          <span>🍓</span>You're bored
+        </button>
+
+        <button class="envelope" data-letter="miss">
+          <span>🌙</span>Miss our memories
+        </button>
+
+        <button class="envelope" data-letter="motivate">
+          <span>🌻</span>Need a boost
+        </button>
+
+        <button class="envelope" data-letter="laugh">
+          <span>🤣</span>Need a laugh
+        </button>
+
+        <button class="envelope" data-letter="reminder">
+          <span>🫶</span>Need a reminder
+        </button>
+
+      </div>
+    </div>
+
+    <!-- FRIENDSHIP QUIZ -->
+
+    <div class="interactive glass">
+      <div class="emoji">🧠</div>
+      <h3>How well do you know our duo?</h3>
+
+      <p>
+        A tiny friendship quiz. Add your own answers
+        in the code to make it personal.
+      </p>
+
+      <div id="quiz">
+        <div class="quizq" id="question">
+          Question 1: What describes our duo best?
+        </div>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="result" id="quizResult">
+          Ready? Pick an answer ✨
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPLIMENT MACHINE -->
+
+    <div class="interactive glass center">
+      <div class="emoji">✨</div>
+      <h3>The compliment machine</h3>
+
+      <p>Tap for a little reminder of how appreciated you are.</p>
+
+      <button class="btn" id="complimentBtn">
+        Make my day ♡
+      </button>
+
+      <div class="result" id="compliment">
+        Your next compliment is one tap away.
+      </div>
+    </div>
+
+    <!-- MEMORY JAR -->
+
+    <div class="interactive glass center">
+      <div class="emoji">🫙</div>
+      <h3>The memory jar</h3>
+
+      <p>Tap the jar to pick a tiny note from our imaginary collection.</p>
+
+      <div class="jar" id="jar">⭐💗</div>
+
+      <div class="result" id="jarNote">
+        A little star, just for you.
+      </div>
+    </div>
+
+    <!-- SPIN THE WHEEL -->
+
+    <div class="interactive glass center">
+      <div class="emoji">🎡</div>
+      <h3>Spin the friendship wheel</h3>
+
+      <p>Let the wheel choose your next mini challenge.</p>
+
+      <div class="wheel-wrap">
+        <div class="wheel" id="wheel">🎀</div>
+
+        <button class="btn" id="spinBtn">
+          Spin it!
+        </button>
+      </div>
+
+      <div class="result" id="wheelResult">
+        Let's see what fate picked...
+      </div>
+    </div>
+
+    <!-- SURPRISE GIFT -->
+
+    <div class="interactive glass center">
+      <div class="emoji">🎁</div>
+      <h3>A little surprise for you</h3>
+
+      <p>There's something waiting inside. Go on, open it.</p>
+
+      <button class="btn" id="giftBtn">
+        <span class="gift">🎁</span><br>
+        Open your gift
+      </button>
+
+      <div class="result hidden" id="giftResult">
+        Surprise! You're one of my favourite people,
+        and I'm genuinely grateful our paths crossed.
+        Here's to another year of being an unbeatable duo. 💗
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- CHAPTER THREE: NEW YEAR -->
+
+<section class="section fade-section" id="newyear" style="background:#fff9">
+<div class="wrap center">
+
+  <div class="eyebrow">chapter three • a fresh beginning</div>
+
+  <h2 class="heading">A little countdown to new beginnings</h2>
+
+  <p class="sub">
+    May the year ahead bring you the kind of happiness
+    that stays, opportunities that excite you and memories
+    that make you smile for years.
+  </p>
+
+  <div class="count" id="countdown">
+
+    <div class="timebox">
+      <b id="days">00</b>
+      <span>Days</span>
+    </div>
+
+    <div class="timebox">
+      <b id="hours">00</b>
+      <span>Hours</span>
+    </div>
+
+    <div class="timebox">
+      <b id="mins">00</b>
+      <span>Minutes</span>
+    </div>
+
+    <div class="timebox">
+      <b id="secs">00</b>
+      <span>Seconds</span>
+    </div>
+
+  </div>
+
+  <h2 class="heading" id="newyearTitle">
+    Here's to 2027 ✨
+  </h2>
+
+  <p class="sub" id="newyearText">
+    New year, new adventures, same legendary duo.
+  </p>
+
+  <button class="btn" id="confettiBtn">
+    A little celebration 🎉
+  </button>
+
+</div>
+</section>
+
+<!-- FINAL LETTER -->
+
+<section class="section fade-section" id="letter">
+<div class="wrap center">
+
+  <div class="eyebrow">the part that matters most</div>
+
+  <h2 class="heading">
+    Things I probably don't say enough...
+  </h2>
+
+  <div class="letter glass" contenteditable="true">
+
+    <p>Hey you,</p>
+
+    <p>
+      Before this year turns into another collection of memories,
+      I just wanted to remind you how grateful I am to have you
+      in my life. We've shared so many years, so many laughs,
+      so many random moments and probably more ridiculous
+      conversations than either of us can count.
+    </p>
+
+    <p>
+      What makes our friendship special isn't that every day
+      has to be extraordinary. It's all the little things,
+      the comfort of being ourselves, the jokes nobody else
+      would understand and the memories that somehow become
+      our favourite stories.
+    </p>
+
+    <p>
+      I hope this new year is kind to you. I hope you get
+      closer to everything you're working for, find reasons
+      to smile on ordinary days and never forget how capable
+      and wonderful you are.
+    </p>
+
+    <p>
+      Thank you for being part of so many chapters of my life.
+      Here's to more adventures, more laughter, more unforgettable
+      memories and many more years of our duo. No matter how busy
+      life gets, I hope we always make room for the friendship
+      we've built.
+    </p>
+
+    <p>Happy New Year, bestie! 💗</p>
+
+    <p class="script" style="font-size:2rem">
+      Your partner in chaos, always ✨
+    </p>
+
+  </div>
+
+  <p class="note">
+    This note is editable — make it sound exactly like you.
+  </p>
+
+  <button class="btn" id="lastBtn">
+    One last surprise? ♡
+  </button>
+
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="script">made with a little extra love ✨</div>
+  <p>Here's to our story — and every chapter still to come.</p>
+  <span>♡ 2027 ♡</span>
+</footer>
+
+</div>
+
+<!-- POPUP MODAL -->
+
+<div class="modal" id="modal">
+  <div class="modalbox glass">
+
+    <button class="close" id="closeModal">×</button>
+
+    <div style="font-size:2rem">💌✨</div>
+
+    <h3 id="modalTitle">A little note</h3>
+
+    <p id="modalText" style="line-height:1.8;color:#887b91"></p>
+
+    <button class="btn" id="modalOk">
+      Keep this in my heart ♡
+    </button>
+
+  </div>
+</div>
+
+<script>
+
+// SHORTCUT SELECTOR
+
+const $ = s => document.querySelector(s);
+
+
+// OPEN WHEN LETTERS
+
+const letters = {
+  smile:[
+    "For when you need a smile",
+    "Tiny reminder: you have made so many ordinary days brighter just by being in them. I hope something lovely finds you today. 💗"
+  ],
+
+  bored:[
+    "For when you're bored",
+    "Emergency bestie assignment: replay our funniest memory, rate it out of 10, and prepare to tell me why it deserves a sequel. 😂"
+  ],
+
+  miss:[
+    "For when you miss our memories",
+    "Think of this as a little bookmark in our story. We've already made so many memories, and there are still so many pages left. 🌙"
+  ],
+
+  motivate:[
+    "For when you need a boost",
+    "You've got more strength and potential than you sometimes give yourself credit for. Take it one step at a time. I'm rooting for you! 🌻"
+  ],
+
+  laugh:[
+    "For when you need a laugh",
+    "Remember that we're a duo with questionable decision-making and excellent comic timing. Honestly, a public service to comedy. 🤣"
+  ],
+
+  reminder:[
+    "A reminder for you",
+    "You matter. Your dreams matter. Your happiness matters. And I'm genuinely glad life gave me a friend like you. 🫶"
+  ]
+};
+
+document.querySelectorAll('[data-letter]').forEach(button => {
+  button.addEventListener('click', () => {
+    showModal(...letters[button.dataset.letter]);
+  });
+});
+
+function showModal(title,message) {
+  $('#modalTitle').textContent = title;
+  $('#modalText').textContent = message;
+  $('#modal').classList.add('show');
+}
+
+function closeModal() {
+  $('#modal').classList.remove('show');
+}
+
+$('#closeModal').onclick = closeModal;
+$('#modalOk').onclick = closeModal;
+
+$('#modal').addEventListener('click', e => {
+  if (e.target === $('#modal')) closeModal();
+});
+
+
+// COMPLIMENT MACHINE
+
+const compliments = [
+  "You make ordinary moments memorable. 💗",
+  "Your energy makes things feel a little brighter. ✨",
+  "You are wonderfully, unapologetically you. 🌷",
+  "Our duo wouldn't be the same without your kind of chaos. 😂",
+  "You deserve every good thing you're working towards. 🌟",
+  "You have a way of making people feel included. 🫶",
+  "The world is lucky to get your particular kind of magic. ☁️"
+];
+
+$('#complimentBtn').onclick = () => {
+  $('#compliment').textContent =
+    compliments[Math.floor(Math.random() * compliments.length)];
+};
+
+
+// MEMORY JAR
+
+const notes = [
+  "Some of the best memories start with absolutely no plan. ⭐",
+  "Never underestimate how much joy you bring to a room. 💗",
+  "Our inside jokes deserve their own dictionary. 😂",
+  "More adventures, more pictures, more stories. 🌷",
+  "You are appreciated more than this little website can say. 🫶",
+  "Here's to being proud of how far you've come. ✨"
+];
+
+$('#jar').onclick = () => {
+  $('#jarNote').textContent =
+    notes[Math.floor(Math.random() * notes.length)];
+};
+
+
+// SPIN THE WHEEL
+
+const challenges = [
+  "Send me a photo that sums up our friendship.",
+  "Tell me your funniest memory of us.",
+  "Choose our next little adventure.",
+  "Recreate an old photo together.",
+  "Give our duo a dramatic movie title.",
+  "Share one thing you're excited about this year.",
+  "Pick a song for our friendship playlist.",
+  "Tell me one thing we absolutely must do this year."
+];
+
+let spin = 0;
+
+$('#spinBtn').onclick = () => {
+  spin += 1440 + Math.random() * 720;
+
+  $('#wheel').style.transform = `rotate(${spin}deg)`;
+
+  $('#wheelResult').textContent =
+    "Your challenge: " +
+    challenges[Math.floor(Math.random() * challenges.length)];
+};
+
+
+// GIFT BOX
+
+$('#giftBtn').onclick = () => {
+  $('#giftResult').classList.remove('hidden');
+  $('#giftResult').classList.add('reveal');
+
+  $('#giftBtn').querySelector('.gift').textContent = '💝';
+};
+
+
+// FINAL SURPRISE
+
+$('#lastBtn').onclick = () => {
+  showModal(
+    "One last thing... 💗",
+    "No matter how much changes, I hope we never lose the ability to laugh at the smallest things. Thank you for being part of my story. Here's to all the chapters we haven't written yet. Happy New Year!"
+  );
+};
+
+
+// FRIENDSHIP QUIZ
+
+const quizData = [
+  {
+    q:"What describes our duo best?",
+    a:[
+      "A little chaos, a lot of laughter",
+      "Two extremely serious people",
+      "Professional nap enthusiasts"
+    ],
+    c:0
+  },
+  {
+    q:"What's the most important part of a great memory?",
+    a:[
+      "The expensive plan",
+      "The people in it",
+      "The perfect weather"
+    ],
+    c:1
+  },
+  {
+    q:"Our friendship's unofficial superpower?",
+    a:[
+      "Reading minds",
+      "Making random moments iconic",
+      "Always being organised"
+    ],
+    c:1
+  },
+  {
+    q:"What should the next chapter include?",
+    a:[
+      "More memories and adventures",
+      "No more laughing ever",
+      "Absolutely no photos"
+    ],
+    c:0
+  }
+];
+
+let qi = 0;
+let score = 0;
+
+function renderQuiz() {
+
+  let d = quizData[qi];
+
+  $('#question').textContent = d.q;
+  $('#answers').innerHTML = '';
+
+  d.a.forEach((answer,index) => {
+
+    let button = document.createElement('button');
+
+    button.textContent = answer;
+
+    button.onclick = () => {
+
+      if (index === d.c) score++;
+
+      qi++;
+
+      if (qi < quizData.length) {
+
+        renderQuiz();
+
+      } else {
+
+        $('#question').textContent = "Quiz complete!";
+
+        $('#answers').innerHTML =
+          '<button onclick="qi=0;score=0;renderQuiz()">Play again ↻</button>';
+
+        $('#quizResult').textContent =
+          `You got ${score} out of ${quizData.length}! ${
+            score === 4
+              ? "Duo expert status unlocked. 🏆"
+              : "A few memories need a fun little recap. 💗"
+          }`;
+      }
+    };
+
+    $('#answers').appendChild(button);
+
+  });
+}
+
+renderQuiz();
+
+
+// NEW YEAR COUNTDOWN
+
+const target = new Date('2027-01-01T00:00:00');
+
+function tick() {
+
+  let diff = target - Date.now();
+
+  if (diff <= 0) {
+
+    $('#countdown').classList.add('hidden');
+
+    $('#newyearTitle').textContent =
+      "HAPPY NEW YEAR 2027! 🎆";
+
+    $('#newyearText').textContent =
+      "A brand-new chapter begins. May it be full of beautiful things.";
+
+    return;
+  }
+
+  let d = Math.floor(diff / 86400000);
+  let h = Math.floor(diff % 86400000 / 3600000);
+  let m = Math.floor(diff % 3600000 / 60000);
+  let s = Math.floor(diff % 60000 / 1000);
+
+  $('#days').textContent = String(d).padStart(2,'0');
+  $('#hours').textContent = String(h).padStart(2,'0');
+  $('#mins').textContent = String(m).padStart(2,'0');
+  $('#secs').textContent = String(s).padStart(2,'0');
+}
+
+tick();
+setInterval(tick,1000);
+
+
+// CONFETTI EFFECT
+
+function confetti() {
+
+  const chars = ['✦','✧','♡','✨','🎉','✿'];
+
+  for (let i = 0; i < 34; i++) {
+
+    let el = document.createElement('span');
+
+    el.className = 'spark';
+
+    el.textContent =
+      chars[Math.floor(Math.random() * chars.length)];
+
+    el.style.left = Math.random() * 100 + 'vw';
+
+    el.style.top = (35 + Math.random() * 55) + 'vh';
+
+    el.style.fontSize = (14 + Math.random() * 20) + 'px';
+
+    el.style.animationDuration =
+      (1 + Math.random() * 1.5) + 's';
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(),2600);
+  }
+}
+
+$('#confettiBtn').onclick = confetti;
+
+
+// SMALL SPARKLE EFFECT
+
+document.addEventListener('click',e => {
+
+  if (Math.random() < .45 && e.target.closest('button')) {
+
+    let el = document.createElement('span');
+
+    el.className = 'spark';
+
+    el.textContent = ['✦','♡','✨'][Math.floor(Math.random()*3)];
+
+    el.style.left = e.clientX + 'px';
+    el.style.top = e.clientY + 'px';
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(),1500);
+  }
+
+});
+
+
+// SLOW SCROLL REVEAL
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(e => {
+
+    if (e.isIntersecting) {
+
+      e.target.classList.add('visible');
+
+      observer.unobserve(e.target);
+    }
+
+  });
+
+},{threshold:.12});
+
+document.querySelectorAll('.fade-section').forEach(section => {
+  observer.observe(section);
+});
+
+
+// ORIGINAL BACKGROUND MUSIC
+
+let audioCtx = null;
+let master = null;
+let musicOn = true;
+let musicTimer = null;
+let noteIndex = 0;
+
+const melody = [
+  261.63,329.63,392,329.63,
+  293.66,349.23,440,349.23,
+  246.94,329.63,392,329.63,
+  220,293.66,349.23,293.66
+];
+
+function playNote() {
+
+  if (!audioCtx || !master || !musicOn) return;
+
+  let now = audioCtx.currentTime;
+
+  let osc = audioCtx.createOscillator();
+  let gain = audioCtx.createGain();
+
+  osc.type = 'sine';
+
+  osc.frequency.value = melody[noteIndex++ % melody.length];
+
+  gain.gain.setValueAtTime(.0001,now);
+
+  gain.gain.exponentialRampToValueAtTime(.035,now+.35);
+
+  gain.gain.exponentialRampToValueAtTime(.0001,now+2.4);
+
+  osc.connect(gain);
+  gain.connect(master);
+
+  osc.start(now);
+  osc.stop(now+2.5);
+}
+
+function startMusic() {
+
+  try {
+
+    audioCtx = audioCtx ||
+      new (window.AudioContext || window.webkitAudioContext)();
+
+    audioCtx.resume();
+
+    master = master || audioCtx.createGain();
+
+    master.gain.value = .45;
+
+    master.connect(audioCtx.destination);
+
+    musicOn = true;
+
+    playNote();
+
+    if (musicTimer) clearInterval(musicTimer);
+
+    musicTimer = setInterval(playNote,1050);
+
+    $('#musicBtn').textContent = '♫ Music: on';
+
+  } catch(e) {
+
+    $('#musicBtn').textContent = '♫ Audio unavailable';
+
+  }
+}
+
+
+// ENTER WEBSITE
+
+$('#enterBtn').onclick = () => {
+
+  $('#entry').classList.add('hidden');
+
+  $('#site').classList.remove('hidden');
+
+  $('#site').classList.add('reveal');
+
+  startMusic();
+
+  confetti();
+
+  window.scrollTo(0,0);
+
+};
+
+
+// MUSIC ON/OFF BUTTON
+
+$('#musicBtn').onclick = () => {
+
+  if (!audioCtx) {
+    startMusic();
+    return;
+  }
+
+  musicOn = !musicOn;
+
+  master.gain.setTargetAtTime(
+    musicOn ? .45 : 0,
+    audioCtx.currentTime,
+    .15
+  );
+
+  $('#musicBtn').textContent =
+    musicOn ? '♫ Music: on' : '♫ Music: off';
+
+};
+
+</script>
+
+</body>
+</html>
